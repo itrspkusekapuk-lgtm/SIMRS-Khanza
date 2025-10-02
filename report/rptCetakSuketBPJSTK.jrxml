@@ -1,0 +1,1029 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.8.0.final using JasperReports Library version 6.8.0-2ed8dfabb690ff337a5797129f2cd92902b0c87b  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="595" pageHeight="935" columnWidth="557" leftMargin="19" rightMargin="19" topMargin="19" bottomMargin="19" uuid="34c13d5a-cd6b-451e-8001-9fd298d2274a">
+	<property name="ireport.zoom" value="2.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="0"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="1000"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="lokal"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<parameter name="namars" class="java.lang.String"/>
+	<parameter name="alamatrs" class="java.lang.String"/>
+	<parameter name="kotars" class="java.lang.String"/>
+	<parameter name="propinsirs" class="java.lang.String"/>
+	<parameter name="kontakrs" class="java.lang.String"/>
+	<parameter name="emailrs" class="java.lang.String"/>
+	<parameter name="logo" class="java.io.InputStream"/>
+	<parameter name="diagnosa" class="java.lang.String"/>
+	<parameter name="masalah" class="java.lang.String"/>
+	<parameter name="finger" class="java.lang.String"/>
+	<parameter name="logobpjstk" class="java.io.InputStream"/>
+	<parameter name="lokalisbpjstk" class="java.io.InputStream"/>
+	<queryString language="SQL">
+		<![CDATA[select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,suketkk_bpjstk_customrsms.no_peserta,suketkk_bpjstk_customrsms.nik,suketkk_bpjstk_customrsms.nm_pemberi_kerja,suketkk_bpjstk_customrsms.tgl_kecelakaan,suketkk_bpjstk_customrsms.tgl_pemeriksaan,suketkk_bpjstk_customrsms.anamnesa,suketkk_bpjstk_customrsms.pemeriksaan_fisik,suketkk_bpjstk_customrsms.tata_laksana,suketkk_bpjstk_customrsms.diagnosa,suketkk_bpjstk_customrsms.komplikasi,suketkk_bpjstk_customrsms.ket_komplikasi,suketkk_bpjstk_customrsms.hasil_tanpa_cacat,suketkk_bpjstk_customrsms.hasil_cacat_anatomi,suketkk_bpjstk_customrsms.ket_cacat_anatiomi,suketkk_bpjstk_customrsms.hasil_cacat_fungsi,suketkk_bpjstk_customrsms.ket_hasil_cacat_fungsi_1,suketkk_bpjstk_customrsms.ket_hasil_cacat_fungsi_2,suketkk_bpjstk_customrsms.ket_hasil_cacat_fungsi_3,suketkk_bpjstk_customrsms.prothesa,suketkk_bpjstk_customrsms.ket_prothesa,suketkk_bpjstk_customrsms.orthesa,suketkk_bpjstk_customrsms.ket_orthesa,suketkk_bpjstk_customrsms.tgl_meninggal,suketkk_bpjstk_customrsms.jam_meninggal,suketkk_bpjstk_customrsms.sembuh_biasa, suketkk_bpjstk_customrsms.ket_sembuh_biasa,suketkk_bpjstk_customrsms.sembuh_ringan,suketkk_bpjstk_customrsms.ket_sembuh_ringan,suketkk_bpjstk_customrsms.tidak_bekerja,suketkk_bpjstk_customrsms.tgl_awal_perawatan, 
+suketkk_bpjstk_customrsms.tgl_akhir_perawatan,suketkk_bpjstk_customrsms.tgl_awal_istirahat,suketkk_bpjstk_customrsms.tgl_akhir_istirahat,suketkk_bpjstk_customrsms.ket_lain,suketkk_bpjstk_customrsms.kd_dokter,dokter.nm_dokter,suketkk_bpjstk_customrsms.jenis_dokter from reg_periksa 
+inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis  
+inner join suketkk_bpjstk_customrsms on reg_periksa.no_rawat=suketkk_bpjstk_customrsms.no_rawat  
+inner join dokter on suketkk_bpjstk_customrsms.kd_dokter=dokter.kd_dokter  
+where suketkk_bpjstk_customrsms.tgl_pemeriksaan]]>
+	</queryString>
+	<field name="nm_dokter" class="java.lang.String"/>
+	<field name="nm_pasien" class="java.lang.String"/>
+	<field name="no_peserta" class="java.lang.String"/>
+	<field name="nik" class="java.lang.String"/>
+	<field name="nm_pemberi_kerja" class="java.lang.String"/>
+	<field name="tgl_kecelakaan" class="java.sql.Date"/>
+	<field name="tgl_pemeriksaan" class="java.sql.Date"/>
+	<field name="anamnesa" class="java.lang.String"/>
+	<field name="pemeriksaan_fisik" class="java.lang.String"/>
+	<field name="tata_laksana" class="java.lang.String"/>
+	<field name="diagnosa" class="java.lang.String"/>
+	<field name="komplikasi" class="java.lang.String"/>
+	<field name="ket_komplikasi" class="java.lang.String"/>
+	<field name="hasil_tanpa_cacat" class="java.lang.String"/>
+	<field name="hasil_cacat_anatomi" class="java.lang.String"/>
+	<field name="ket_cacat_anatiomi" class="java.lang.String"/>
+	<field name="hasil_cacat_fungsi" class="java.lang.String"/>
+	<field name="ket_hasil_cacat_fungsi_1" class="java.lang.String"/>
+	<field name="ket_hasil_cacat_fungsi_2" class="java.lang.String"/>
+	<field name="ket_hasil_cacat_fungsi_3" class="java.lang.String"/>
+	<field name="prothesa" class="java.lang.String"/>
+	<field name="ket_prothesa" class="java.lang.String"/>
+	<field name="orthesa" class="java.lang.String"/>
+	<field name="ket_orthesa" class="java.lang.String"/>
+	<field name="tgl_meninggal" class="java.sql.Date"/>
+	<field name="jam_meninggal" class="java.lang.String"/>
+	<field name="sembuh_biasa" class="java.lang.String"/>
+	<field name="ket_sembuh_biasa" class="java.lang.String"/>
+	<field name="sembuh_ringan" class="java.lang.String"/>
+	<field name="ket_sembuh_ringan" class="java.lang.String"/>
+	<field name="tidak_bekerja" class="java.lang.String"/>
+	<field name="tgl_awal_perawatan" class="java.sql.Date"/>
+	<field name="tgl_akhir_perawatan" class="java.sql.Date"/>
+	<field name="tgl_awal_istirahat" class="java.sql.Date"/>
+	<field name="tgl_akhir_istirahat" class="java.sql.Date"/>
+	<field name="ket_lain" class="java.lang.String"/>
+	<field name="jenis_dokter" class="java.lang.String"/>
+	<title>
+		<band height="825">
+			<staticText>
+				<reportElement x="19" y="54" width="279" height="11" uuid="2e21fc5f-8766-4866-b5c0-728d9c6ec70c">
+					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[Dengan ini saya dokter yang memeriksa peserta BPJS Ketenagakerjaan dibawah ini:]]></text>
+			</staticText>
+			<image scaleImage="FillFrame" isUsingCache="true" onErrorType="Blank">
+				<reportElement positionType="Float" x="6" y="10" width="119" height="30" uuid="09c239c4-a618-4c5a-810a-64aaf3a3ea06">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<imageExpression><![CDATA[$P{logobpjstk}]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="163" y="11" width="231" height="34" uuid="6e63a54b-ca95-40fb-aaca-8aa28a60596a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SURAT KETERANGAN DOKTER
+KASUS KECELAKAAN KERJA]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="440" y="7" width="109" height="40" uuid="66e9ec61-2cc9-43ee-ab81-a7197b6d0013"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="476" y="9" width="36" height="10" uuid="2ff756f9-3935-47b5-8213-877b29246060">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[Formulir]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="455" y="20" width="78" height="14" uuid="6d2d9fe4-e0e2-4d83-89c1-a0387adc20ff"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[3b KK 3]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="443" y="34" width="104" height="10" uuid="ce677592-8ee3-47a2-931c-e6c01b334573">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[BPJS Ketenagakerjaan]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="19" y="66" width="115" height="11" uuid="2a33e0e9-1ac5-4ae5-950f-0b3c7fcd0c18"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[Nama dokter]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="19" y="78" width="115" height="11" uuid="307b2c29-ee16-4095-891b-ef8a288b6e15"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[No. telepon/Hp]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="19" y="91" width="114" height="11" uuid="69eec15c-a9a6-45a3-8df7-a03f201d8175"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[Nama Fasilitas Kesehatan]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="153" y="78" width="10" height="11" uuid="d6da2172-2f62-4a5a-95c8-51c205d7af2e"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="153" y="91" width="10" height="11" uuid="0a2268a6-f75c-42c6-bf5c-e57fca5e200f"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="153" y="66" width="10" height="11" uuid="3e25642b-721c-4b70-b401-cb8965aafc5f"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="19" y="103" width="164" height="11" uuid="97898771-f6fe-44fe-b21e-deffeafcfeca"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[Menerangkan dengan sesungguhnya bahwa:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="11" y="117" width="124" height="11" uuid="7b0b370b-411a-478d-8885-7a1aec033010"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[1. Nama Peserta ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="19" y="130" width="114" height="11" uuid="ac8b84c7-8a89-483d-90f1-9e128e6e1012"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[No. Peserta]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="19" y="142" width="114" height="11" uuid="cc7292d6-99be-4fb9-b7f5-50b7b1608f9d"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[NIK No. Paspor (WNA/PMI)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="153" y="117" width="10" height="11" uuid="86682eeb-81ba-4009-8677-cdea94e31ff2"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="153" y="130" width="10" height="11" uuid="7736c324-2627-4531-bc3a-ceb9135680ac"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="153" y="142" width="10" height="11" uuid="b08f0222-edaf-4e67-8aa4-07bebbc16752"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="11" y="155" width="124" height="11" uuid="4de290ee-7464-49be-9485-7dd0e252b1a5"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[2. Nama Pemberi Kerja/ Wadah/
+    Mitra/ Proyek Jasa Konstruksi]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="11" y="168" width="124" height="11" uuid="75de4eb1-90ab-4a2a-8458-907ca157f793"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[3. Tanggal Kecelakaan]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="11" y="180" width="124" height="11" uuid="55c21e70-16ab-48bc-80f3-d058523610ac"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[4. Tanggal pemeriksaan oleh dokter]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="153" y="155" width="10" height="11" uuid="23830f64-c315-49c6-aae2-8a72964f3c8c"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="153" y="168" width="10" height="11" uuid="b2c2b30b-3dae-41f2-b475-b5b0cfc39b32"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="153" y="180" width="10" height="11" uuid="5b1d3ab6-6540-47e5-a0bf-e08a80fafc21"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="11" y="193" width="124" height="20" uuid="6a9e2222-88c8-4670-92ec-0c73e6256872"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[5. Berdasarkan anamnesa]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="153" y="193" width="10" height="20" uuid="bd7eae2f-cd24-4aa5-aa52-d8da30c4d1db"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="166" y="66" width="204" height="11" uuid="9fdf16f8-d2c1-4ea1-84eb-d2650a4c9524"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nm_dokter}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="166" y="91" width="309" height="11" uuid="2903248b-cd01-4bea-b412-8d55ca1825ab"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{namars}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="166" y="117" width="309" height="11" uuid="0faa138b-46f6-4994-8c90-1966faa181e5"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nm_pasien}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="166" y="130" width="309" height="11" uuid="1b16eeab-3e47-49af-85a0-c2926aef9b30"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{no_peserta}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="166" y="142" width="309" height="11" uuid="9053bcc7-def3-4890-97e1-407d82631e84"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nik}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="166" y="155" width="309" height="11" uuid="c71a3fe9-a28c-4796-9d31-c6db9f7c55d5"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nm_pemberi_kerja}]]></textFieldExpression>
+			</textField>
+			<textField pattern="d / MM / yyyy">
+				<reportElement x="166" y="168" width="309" height="11" uuid="759b1533-f90c-49e0-83a3-228ea8e51b1b"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tgl_kecelakaan}]]></textFieldExpression>
+			</textField>
+			<textField pattern="d / MM / yyyy">
+				<reportElement x="166" y="180" width="309" height="11" uuid="deca0f3c-f7fc-4fd3-aded-b9123c05865f"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tgl_pemeriksaan}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="166" y="193" width="383" height="60" uuid="2a2c90b0-1b48-470b-a20c-ae22bd55aa0e"/>
+				<graphicElement>
+					<pen lineStyle="Dashed"/>
+				</graphicElement>
+			</rectangle>
+			<textField pattern="d/MM/yyyy">
+				<reportElement x="169" y="195" width="377" height="56" uuid="3550a310-4a83-45ff-b8f4-5ae30a2f3a34">
+					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
+				</reportElement>
+				<textElement verticalAlignment="Top">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{anamnesa}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="152" y="260" width="10" height="11" uuid="001cea62-3501-4853-93b6-41b9f043543d"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="11" y="259" width="124" height="12" uuid="001cf811-bf61-4f9f-9cd5-193ac9f75bda"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[6. Berdasarkan pemeriksaan fisik]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="166" y="259" width="383" height="105" uuid="a1658483-dfc5-4901-98db-c815f7453504"/>
+				<graphicElement>
+					<pen lineStyle="Dashed"/>
+				</graphicElement>
+			</rectangle>
+			<textField pattern="d/MM/yyyy">
+				<reportElement x="169" y="260" width="377" height="102" uuid="05f402ca-4ae7-4615-91ed-4bf940102353">
+					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+				</reportElement>
+				<textElement verticalAlignment="Top">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{pemeriksaan_fisik}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="152" y="372" width="10" height="20" uuid="3ff5603b-b818-4180-b45b-84b0c7e30c04"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="11" y="372" width="124" height="20" uuid="cd98f111-0f53-4727-93fd-92bbab43a929"/>
+				<textElement verticalAlignment="Top">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[7. Penatalaksanaan atau tindakan
+    medis yang diberikan]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="166" y="370" width="383" height="51" uuid="d86f73f9-6938-4158-b98d-82f7d63968d1"/>
+				<graphicElement>
+					<pen lineStyle="Dashed"/>
+				</graphicElement>
+			</rectangle>
+			<textField pattern="d/MM/yyyy">
+				<reportElement x="168" y="372" width="380" height="46" uuid="707e2714-c6cf-4214-8b32-87b8ab3f133c">
+					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
+				</reportElement>
+				<textElement verticalAlignment="Top">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tata_laksana}]]></textFieldExpression>
+			</textField>
+			<textField pattern="d/MM/yyyy">
+				<reportElement x="166" y="423" width="309" height="14" uuid="c47ba8ef-ead2-4b1e-bed2-aa049a88605a">
+					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{diagnosa}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="11" y="423" width="124" height="14" uuid="addfd36a-5a46-483b-9024-6e9c4ad69cae">
+					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[8. Diagnosis]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="152" y="423" width="10" height="14" uuid="dd6d9a80-2b4c-4b9d-b649-6b5dafaed362">
+					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="152" y="440" width="10" height="14" uuid="b5847b76-ec17-4349-9aa1-103f788b1c59">
+					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="11" y="440" width="124" height="14" uuid="1086b4a4-6992-4e85-899b-b6a4185747b1">
+					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[9. Komorbiditas/komplikasi]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="166" y="440" width="15" height="15" uuid="f6861f9d-cbae-4f4b-a14c-84e44fcb6ae3"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="186" y="439" width="50" height="17" uuid="026e390f-1398-44d7-9b22-9e728eaa659b">
+					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[Tidak ada]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="261" y="438" width="288" height="20" uuid="d9b9d23d-067a-4bd1-9871-0fbc2737870e"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Ada, sebutkan "+ ($F{komplikasi}.equals("ya") ? $F{ket_komplikasi} : "................................................")]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="166" y="440" width="15" height="15" uuid="cdbe3116-7bca-4611-a2d9-6b7a3c67e200">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$F{komplikasi}.trim().equals("tidak")]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["\u2713"]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="241" y="441" width="15" height="15" uuid="0de9c463-3dc8-4ded-9f3a-f416c7963611"/>
+			</rectangle>
+			<textField>
+				<reportElement x="241" y="441" width="15" height="15" uuid="c9612ae6-3a26-4a70-9f44-75612e5f637b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$F{komplikasi}.trim().equals("ya")]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["\u2713"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="152" y="461" width="10" height="14" uuid="24ec4951-67d4-4bf0-a888-7d03b0797c89">
+					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="11" y="461" width="124" height="14" uuid="1a0e4d1f-6836-44fb-91c3-636ad46cdfee">
+					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[10. Hasil pemeriksaan/pengobatan]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="166" y="460" width="15" height="15" uuid="80a9bc36-0925-4a2d-8b57-78212bcdb949"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="186" y="459" width="134" height="17" uuid="981da3d9-b3b7-41f3-8d03-e25a50eb6b10">
+					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[Sembuh tanpa cacat]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="166" y="460" width="15" height="15" uuid="1f97f1c0-2f9c-404d-855d-de33845b7929">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$F{hasil_tanpa_cacat}.trim().equals("ya")]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["\u2713"]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="166" y="481" width="15" height="15" uuid="17dcf09d-4ea0-42a6-b78f-9e12978510ee"/>
+			</rectangle>
+			<textField>
+				<reportElement x="186" y="480" width="363" height="17" uuid="ce375ead-d400-4f9a-b1c2-f1e9c44dda5d">
+					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Cacat anatomis akibat kehilangan anggota badan "+ ($F{hasil_cacat_anatomi}.equals("ya") ? $F{ket_cacat_anatiomi} : "................................................")]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="166" y="481" width="15" height="15" uuid="dcf0eb41-0eff-497c-86fb-99404e30c365">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$F{hasil_cacat_anatomi}.trim().equals("ya")]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["\u2713"]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="166" y="501" width="15" height="15" uuid="a2c3f9ba-c50d-4790-a668-27bdc566a2f6"/>
+			</rectangle>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="186" y="500" width="363" height="15" uuid="b1e618af-cd72-47dd-9dc1-2043271fbbe0">
+					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Cacat fungsi pada anggota badan "+ ($F{hasil_cacat_fungsi}.equals("ya") ? $F{ket_hasil_cacat_fungsi_1} : "................................................")+" dengan besarnya cacat fungsi "+($F{hasil_cacat_fungsi}.equals("ya") ? $F{ket_hasil_cacat_fungsi_2}: "................................................")+" % terbilang ( "+($F{hasil_cacat_fungsi}.equals("ya") ? $F{ket_hasil_cacat_fungsi_3}: "................................................")+" )"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="166" y="501" width="15" height="15" uuid="df3fb032-7d7b-4e92-b7b4-01decc75e7c4">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$F{hasil_cacat_fungsi}.trim().equals("ya")]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["\u2713"]]></textFieldExpression>
+			</textField>
+			<frame>
+				<reportElement positionType="Float" x="11" y="625" width="538" height="14" uuid="223d9189-8601-4910-ae7e-6f6d4685f7f3"/>
+				<staticText>
+					<reportElement x="0" y="0" width="124" height="14" uuid="930ef5f9-501f-44c4-95c3-16bc67d55d7b"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<text><![CDATA[12. Lamanya perawatan/pengobatan]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="142" y="0" width="10" height="14" uuid="4aa579ad-f279-463c-b4f8-053897beaba7"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="9"/>
+					</textElement>
+					<text><![CDATA[:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="155" y="0" width="68" height="14" uuid="bd067c9c-ffcd-4758-b237-74d916017d19"/>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<text><![CDATA[dari tanggal : ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="323" y="0" width="60" height="14" uuid="41e8ad54-2558-465c-95de-67b60e767996"/>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<text><![CDATA[sd tanggal :]]></text>
+				</staticText>
+				<textField pattern="d / MM / yyyy">
+					<reportElement x="223" y="0" width="86" height="14" uuid="9a8a0a4c-064c-4763-999c-3b0dae98144a">
+						<printWhenExpression><![CDATA[!$F{tgl_awal_perawatan}.equals(java.sql.Date.valueOf("0001-01-01"))]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{tgl_awal_perawatan}]]></textFieldExpression>
+				</textField>
+				<textField pattern="d / MM / yyyy">
+					<reportElement x="383" y="0" width="88" height="14" uuid="e527c63e-aca9-4940-9cef-84480fed57a1">
+						<printWhenExpression><![CDATA[!$F{tgl_akhir_perawatan}.equals(java.sql.Date.valueOf("0001-01-01"))]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{tgl_akhir_perawatan}]]></textFieldExpression>
+				</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="169" y="553" width="313" height="17" uuid="af632364-890c-4ffa-b658-eb898909d971"/>
+				<staticText>
+					<reportElement positionType="Float" x="17" y="0" width="129" height="17" uuid="3d400304-d124-4845-944d-6204c63a9290">
+						<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+					</reportElement>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<text><![CDATA[Meninggal dunia tanggal : ]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement positionType="Float" x="-3" y="1" width="15" height="15" uuid="8bc3b647-8641-4561-a324-d8c55d07496e"/>
+				</rectangle>
+				<textField>
+					<reportElement positionType="Float" x="-3" y="1" width="15" height="15" uuid="361b242f-decb-4e17-904f-f5dc20aa3d3d">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[!$F{tgl_meninggal}.equals(java.sql.Date.valueOf("0001-01-01"))]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="11" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["\u2713"]]></textFieldExpression>
+				</textField>
+				<textField pattern="d / MM / yyyy">
+					<reportElement positionType="Float" x="146" y="0" width="71" height="17" uuid="014f134e-2cf9-4d2b-9b42-ceaf1836dcdd">
+						<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+						<printWhenExpression><![CDATA[!$F{tgl_meninggal}.equals(java.sql.Date.valueOf("0001-01-01"))]]></printWhenExpression>
+					</reportElement>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{tgl_meninggal}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement positionType="Float" x="217" y="0" width="33" height="17" uuid="035ae6c6-4db4-40a0-91d9-2347960e11c7">
+						<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+					</reportElement>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<text><![CDATA[Jam : ]]></text>
+				</staticText>
+				<textField pattern="hh:mm">
+					<reportElement positionType="Float" x="250" y="0" width="56" height="17" uuid="500b70f7-1a65-4e9b-ac99-c8f4636df573">
+						<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+						<printWhenExpression><![CDATA[!$F{tgl_meninggal}.equals(java.sql.Date.valueOf("0001-01-01"))]]></printWhenExpression>
+					</reportElement>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{jam_meninggal}]]></textFieldExpression>
+				</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="166" y="607" width="316" height="17" uuid="4ff05392-8afb-476e-99eb-0058f0995e46"/>
+				<staticText>
+					<reportElement positionType="Float" x="19" y="0" width="297" height="17" uuid="270df785-c540-4e87-bf02-0d937541db90">
+						<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+					</reportElement>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<text><![CDATA[Tidak bekerja]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement positionType="Float" x="0" y="1" width="15" height="15" uuid="2e3521f9-dc13-4125-977b-662f76b7d9e9"/>
+				</rectangle>
+				<textField>
+					<reportElement positionType="Float" x="0" y="1" width="15" height="15" uuid="fb71c12a-f4ff-4301-a706-41e70d8722da">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{tidak_bekerja}.trim().equals("ya")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="11" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["\u2713"]]></textFieldExpression>
+				</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="166" y="589" width="316" height="17" uuid="ce6e0ed6-9697-4b48-8f98-331306469a66"/>
+				<textField>
+					<reportElement positionType="Float" x="19" y="0" width="297" height="17" uuid="0e768362-0c05-467b-8abf-ae0594ff4e75">
+						<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+					</reportElement>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Ringan dengan kondisi tertentu berupa "+($F{sembuh_ringan}.equals("ya") ? $F{ket_sembuh_ringan}: "................................................")]]></textFieldExpression>
+				</textField>
+				<rectangle>
+					<reportElement positionType="Float" x="0" y="1" width="15" height="15" uuid="ceaa145c-38f1-4a1f-acce-5f46c245d0a5"/>
+				</rectangle>
+				<textField>
+					<reportElement positionType="Float" x="0" y="1" width="15" height="15" uuid="070b8ed7-8a71-4c07-b053-30adbf9fec7f">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{sembuh_ringan}.trim().equals("ya")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="11" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["\u2713"]]></textFieldExpression>
+				</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="11" y="640" width="538" height="14" uuid="34335310-9a2f-4946-ab7e-c805c2575894"/>
+				<staticText>
+					<reportElement x="0" y="0" width="124" height="14" uuid="4df84900-bf96-46ea-be9a-735a1fa8e78c"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<text><![CDATA[13. Diberikan istirahat]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="142" y="0" width="10" height="14" uuid="9aff5786-db6b-468a-8a68-301c7a6922be"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="9"/>
+					</textElement>
+					<text><![CDATA[:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="155" y="0" width="68" height="14" uuid="0dab0461-db5a-45da-97fc-f20d13d15f07"/>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<text><![CDATA[dari tanggal : ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="323" y="0" width="60" height="14" uuid="79e14139-6a5e-4067-8665-33b85925bb49"/>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<text><![CDATA[sd tanggal :]]></text>
+				</staticText>
+				<textField pattern="d / MM / yyyy">
+					<reportElement x="223" y="0" width="86" height="14" uuid="c15a6649-0cf8-459b-8f92-0ba983867516">
+						<printWhenExpression><![CDATA[!$F{tgl_awal_istirahat}.equals(java.sql.Date.valueOf("0001-01-01"))]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{tgl_awal_istirahat}]]></textFieldExpression>
+				</textField>
+				<textField pattern="d / MM / yyyy">
+					<reportElement x="383" y="0" width="88" height="14" uuid="080f593d-9eab-42b6-aab0-ce59feba2b6a">
+						<printWhenExpression><![CDATA[!$F{tgl_akhir_istirahat}.equals(java.sql.Date.valueOf("0001-01-01"))]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{tgl_akhir_istirahat}]]></textFieldExpression>
+				</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="11" y="655" width="538" height="14" uuid="725c800f-cfec-4fb8-8b36-e284d470a7db"/>
+				<staticText>
+					<reportElement x="0" y="0" width="123" height="14" uuid="67e29741-e7ba-400b-b346-63806a12293b">
+						<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+					</reportElement>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<text><![CDATA[14. Keterangan lainnya jika perlu]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="142" y="0" width="10" height="14" uuid="57478749-2253-4f44-ab20-2925c952c4a0">
+						<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="9"/>
+					</textElement>
+					<text><![CDATA[:]]></text>
+				</staticText>
+				<textField isStretchWithOverflow="true">
+					<reportElement x="155" y="0" width="316" height="14" uuid="c8a1e22b-f6ba-44d0-beb7-e6f821a5bbd1">
+						<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+					</reportElement>
+					<textElement verticalAlignment="Top">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{ket_lain}]]></textFieldExpression>
+				</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="166" y="517" width="382" height="17" uuid="99aaea6c-a510-44b0-95e9-d2b95564baf8"/>
+				<textField>
+					<reportElement positionType="Float" x="20" y="0" width="360" height="17" uuid="05a55ee6-d6c7-47fa-9295-36250455e3fc">
+						<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+					</reportElement>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Memerlukan prothesa berupa " + ($F{prothesa}.equals("ya") ? $F{ket_prothesa} : "................................................")]]></textFieldExpression>
+				</textField>
+				<rectangle>
+					<reportElement positionType="Float" x="0" y="1" width="15" height="15" uuid="bf0d0a6c-8659-479f-bd50-a8a4c4352fd2"/>
+				</rectangle>
+				<textField>
+					<reportElement positionType="Float" x="0" y="1" width="15" height="15" uuid="ccc999f5-15c0-4709-9575-bd069ea3fb0c">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{prothesa}.trim().equals("ya")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="11" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["\u2713"]]></textFieldExpression>
+				</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="166" y="535" width="382" height="17" uuid="3da0b654-694f-4148-aefe-442455331080"/>
+				<textField>
+					<reportElement positionType="Float" x="20" y="0" width="360" height="17" uuid="a0f218d2-e638-4af2-964b-201722964a68">
+						<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+					</reportElement>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Memerlukan orthesa berupa "+($F{orthesa}.equals("ya") ? $F{ket_orthesa}: "................................................")]]></textFieldExpression>
+				</textField>
+				<rectangle>
+					<reportElement positionType="Float" x="0" y="1" width="15" height="15" uuid="59899221-40db-456e-b4b0-9752767165c3"/>
+				</rectangle>
+				<textField>
+					<reportElement positionType="Float" x="0" y="1" width="15" height="15" uuid="fadd25ad-7163-4c34-9316-e6c88bb9e71b">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{orthesa}.trim().equals("ya")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="11" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["\u2713"]]></textFieldExpression>
+				</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="11" y="571" width="538" height="31" uuid="0404fa6f-ae25-4552-8c73-f929040e0d2c"/>
+				<staticText>
+					<reportElement x="142" y="0" width="10" height="14" uuid="16e2315f-c919-4708-a69a-f20e2830ff0c">
+						<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="11"/>
+					</textElement>
+					<text><![CDATA[:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="0" y="0" width="124" height="31" uuid="e76ea677-744f-4a21-b338-49294806675d">
+						<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+					</reportElement>
+					<textElement verticalAlignment="Top">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<text><![CDATA[11. Setelah sembuh peserta dapat
+      melakukan pekerjaan]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="175" y="0" width="297" height="17" uuid="af40db91-ece5-4a82-b28d-576e1197c46d">
+						<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+					</reportElement>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Biasa dengan kondisi tertentu berupa "+($F{sembuh_biasa}.equals("ya") ? $F{ket_sembuh_biasa}: "................................................")]]></textFieldExpression>
+				</textField>
+				<rectangle>
+					<reportElement x="155" y="0" width="15" height="15" uuid="598be58e-b6b8-4967-bc9e-8480354abd54"/>
+				</rectangle>
+				<textField>
+					<reportElement x="155" y="0" width="15" height="15" uuid="031c4a4c-c48c-4301-b29b-c6b4404d9d2c">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{sembuh_biasa}.trim().equals("ya")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="11" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["\u2713"]]></textFieldExpression>
+				</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="25" y="674" width="524" height="30" uuid="bb9b8768-61d2-4fcb-9ca3-23be44e79591"/>
+				<rectangle>
+					<reportElement x="0" y="0" width="523" height="30" uuid="c85ea64a-f515-451e-ac5e-bca7dafe1cb4"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="0" y="0" width="524" height="30" uuid="8b7669ed-65fc-4bea-b58d-2bdb3c703e4d"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<text><![CDATA[Dengan ini saya menyatakan bahwa data dan keterangan yang saya sampaikan kepada BPJS Ketenagakerjaan adalah benar. Apabila data yang diberikan tidak
+benar, saya bersedia bertanggung jawab sesuai peraturan perundangan yang berlaku]]></text>
+				</staticText>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="294" y="707" width="182" height="65" uuid="e62c102d-bc0a-4cd6-b0cd-1052fcb4dcd6"/>
+				<staticText>
+					<reportElement x="0" y="0" width="66" height="11" uuid="badee060-b40b-499a-9c6d-11141f6d9e46"/>
+					<textElement verticalAlignment="Middle">
+						<font size="7"/>
+					</textElement>
+					<text><![CDATA[Kota / Kab ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="0" y="11" width="66" height="11" uuid="cdfae02d-c362-404b-b484-3b0354f53757"/>
+					<textElement verticalAlignment="Middle">
+						<font size="7"/>
+					</textElement>
+					<text><![CDATA[Tanggal]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="70" y="0" width="6" height="11" uuid="665e7d17-dd63-47fe-b09a-c04fc93ab64b"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="7"/>
+					</textElement>
+					<text><![CDATA[:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="70" y="11" width="6" height="11" uuid="f974ac9e-83dc-419c-9a5a-edbe32d9c84b"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="7"/>
+					</textElement>
+					<text><![CDATA[:]]></text>
+				</staticText>
+				<textField pattern="d / MM / yyyy">
+					<reportElement x="80" y="11" width="87" height="11" uuid="fad760d6-e7b3-4178-b781-0d5c61bb8369"/>
+					<textElement verticalAlignment="Middle">
+						<font size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{tgl_pemeriksaan}]]></textFieldExpression>
+				</textField>
+				<textField pattern="d / MM / yyyy">
+					<reportElement x="80" y="0" width="87" height="11" uuid="8f056744-8786-4413-b4b7-d7d4cf8a97c0"/>
+					<textElement verticalAlignment="Middle">
+						<font size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$P{kotars}]]></textFieldExpression>
+				</textField>
+				<textField pattern="d / MM / yyyy">
+					<reportElement x="0" y="62" width="182" height="11" uuid="5d7a201e-ec59-412d-b992-19dbb98661db"/>
+					<textElement verticalAlignment="Middle">
+						<font size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{nm_dokter}]]></textFieldExpression>
+				</textField>
+			</frame>
+			<staticText>
+				<reportElement positionType="Float" x="10" y="708" width="200" height="65" uuid="91c9bad5-c75a-4684-a9bf-f41fcacee396"/>
+				<textElement>
+					<font fontName="Arial" size="7" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[Keterangan :
+Laporan ini diperuntukkan :
+- Lembar pertama : BPJS Ketenagakerjaan
+- Lembar kedua : Dinas Tenaga Kerja Setempat
+- Lembar ketiga : Pusat Layanan Kecelakaan Kerja
+- Lembar keempat : Perusahaan
+
+]]></text>
+			</staticText>
+			<image scaleImage="FillFrame" isUsingCache="true" onErrorType="Blank">
+				<reportElement positionType="Float" x="19" y="271" width="133" height="99" uuid="21e2ee65-7b3e-4042-9d2d-34d963b915e6">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<imageExpression><![CDATA[$P{lokalisbpjstk}]]></imageExpression>
+			</image>
+			<rectangle>
+				<reportElement x="379" y="64" width="15" height="15" uuid="3f293691-a34f-4730-9db8-10dfd60dfa0f"/>
+			</rectangle>
+			<textField>
+				<reportElement x="379" y="64" width="15" height="15" uuid="06a36986-a979-4b46-a4cf-5b13e07044e9">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$F{jenis_dokter}.trim().equals("Dokter Pemeriksa")]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["\u2713"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="396" y="66" width="60" height="11" uuid="fdb1dbff-4531-4462-84dd-f7055cc50519">
+					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[Dokter pemeriksa]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="461" y="64" width="15" height="15" uuid="102521cd-bb59-4424-bf0e-89b28eacfc59"/>
+			</rectangle>
+			<textField>
+				<reportElement x="461" y="64" width="15" height="15" uuid="4f327d59-cad0-4da1-bd33-6e721af7ee17">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$F{jenis_dokter}.trim().equals("Dokter Penasehat")]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["\u2713"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="478" y="66" width="60" height="11" uuid="1195916f-c020-461c-9364-6e1758389020">
+					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[Dokter Penasehat]]></text>
+			</staticText>
+		</band>
+	</title>
+</jasperReport>

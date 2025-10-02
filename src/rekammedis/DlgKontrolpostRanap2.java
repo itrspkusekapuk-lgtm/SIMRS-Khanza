@@ -1,0 +1,486 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package rekammedis;
+
+import fungsi.WarnaTable;
+import fungsi.batasInput;
+import fungsi.koneksiDB;
+import fungsi.sekuel;
+import fungsi.validasi;
+import java.awt.Dimension;
+import java.awt.event.KeyEvent;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.time.LocalDate;
+import java.util.Date;
+import javax.swing.JTable;
+import javax.swing.event.DocumentEvent;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableColumn;
+import java.awt.datatransfer.StringSelection;
+import java.awt.Toolkit;
+import java.awt.datatransfer.Clipboard;
+import kepegawaian.DlgCariDokter;
+import kepegawaian.DlgCariDokter2;
+import laporan.DlgCariPenyakit;
+import simrskhanza.DlgCariPoli;
+import simrskhanza.DlgCariPoli2;
+
+//baru
+import java.awt.Color;
+import notificationpku.Notification;
+/**
+ *
+ * @author ASUS
+ */
+public class DlgKontrolpostRanap2 extends javax.swing.JFrame {
+    private final DefaultTableModel tabMode;
+    private Connection koneksi=koneksiDB.condb();
+    private sekuel Sequel=new sekuel();
+    private validasi Valid=new validasi();
+    private PreparedStatement ps,ps2;
+    private ResultSet rs,rs2;
+    private int i=0,kuota=0;
+    private DlgCariDokter dokter=new DlgCariDokter(null,false);
+    private DlgCariDokter2 dokter2=new DlgCariDokter2(null,false);
+    private DlgCariPoli poli=new DlgCariPoli(null,false);
+    private DlgCariPoli2 poli2=new DlgCariPoli2(null,false);
+    private String URUTNOREG="",status="",kdpoli="",nmpoli="",noantri="",aktifjadwal="";
+    private DlgCariPenyakit penyakit=new DlgCariPenyakit(null,false);
+    private String finger="";
+    private Date tglperiksa;
+    private LocalDate periksa;
+    private String day ="";
+    private String hari ="";
+    /**
+     * Creates new form DlgKontrolpostRanap2
+     */
+    public DlgKontrolpostRanap2() {
+        initComponents();
+        
+        tabMode=new DefaultTableModel(null,new Object[]{
+                "Hari",
+                "Tgl Kontrol",
+                "No Rawat",
+                "No RM",
+                "Nama Pasien",
+                "Kode Dokter",
+                "Nama Dokter",
+                "Kode Poli",
+                "Poliklinik",
+                "Jam"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
+        };
+        tbObat.setModel(tabMode);
+
+        //tbObat.setDefaultRenderer(Object.class, new WarnaTable(panelJudul.getBackground(),tbObat.getBackground()));
+        tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 10; i++) {
+            TableColumn column = tbObat.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(50);
+            }else if(i==1){
+                column.setPreferredWidth(70);
+            }else if(i==2){
+                column.setPreferredWidth(50);
+            }else if(i==3){
+                column.setPreferredWidth(60);
+            }else if(i==4){
+                column.setPreferredWidth(200);
+            }else if(i==5){
+                column.setPreferredWidth(60);
+            }else if(i==6){
+                column.setPreferredWidth(200);
+            }else if(i==7){
+                column.setPreferredWidth(60);
+            }else if(i==8){
+                column.setPreferredWidth(100);
+            }else if(i==9){
+                column.setPreferredWidth(70);
+            }
+        }
+        tbObat.setDefaultRenderer(Object.class, new WarnaTable());
+
+        TCari.setDocument(new batasInput((byte)100).getKata(TCari));
+      
+        if(koneksiDB.CARICEPAT().equals("aktif")){
+            TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
+                @Override
+                public void insertUpdate(DocumentEvent e) {
+                    if(TCari.getText().length()>2){
+                        tampil();
+                    }
+                }
+                @Override
+                public void removeUpdate(DocumentEvent e) {
+                    if(TCari.getText().length()>2){
+                        tampil();
+                    }
+                }
+                @Override
+                public void changedUpdate(DocumentEvent e) {
+                    if(TCari.getText().length()>2){
+                        tampil();
+                    }
+                }
+            });
+        } 
+
+        
+    }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        jPopupMenu = new javax.swing.JPopupMenu();
+        MnCopyRM = new javax.swing.JMenuItem();
+        internalFrame1 = new widget.InternalFrame();
+        Scroll = new widget.ScrollPane();
+        tbObat = new widget.Table();
+        jPanel3 = new javax.swing.JPanel();
+        panelGlass10 = new widget.panelisi();
+        jLabel23 = new widget.Label();
+        DTPCari1 = new widget.Tanggal();
+        jLabel22 = new widget.Label();
+        DTPCari2 = new widget.Tanggal();
+        jLabel6 = new widget.Label();
+        TCari = new widget.TextBox();
+        BtnCari = new widget.Button();
+        BtnAll = new widget.Button();
+        jLabel7 = new widget.Label();
+        LCount = new widget.Label();
+
+        jPopupMenu.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jPopupMenuMouseClicked(evt);
+            }
+        });
+
+        MnCopyRM.setBackground(new java.awt.Color(255, 255, 254));
+        MnCopyRM.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnCopyRM.setForeground(new java.awt.Color(50, 50, 50));
+        MnCopyRM.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/editcopy.png"))); // NOI18N
+        MnCopyRM.setText("Copy Nomor RM");
+        MnCopyRM.setPreferredSize(new java.awt.Dimension(220, 26));
+        MnCopyRM.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnCopyRMActionPerformed(evt);
+            }
+        });
+        jPopupMenu.add(MnCopyRM);
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Jadwal Kontrol Post Ranap");
+
+        internalFrame1.setBorder(null);
+        internalFrame1.setLayout(new java.awt.BorderLayout(1, 1));
+
+        Scroll.setOpaque(true);
+        Scroll.setPreferredSize(new java.awt.Dimension(452, 100));
+
+        tbObat.setAutoCreateRowSorter(true);
+        tbObat.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
+        tbObat.setComponentPopupMenu(jPopupMenu);
+        tbObat.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tbObatMouseClicked(evt);
+            }
+        });
+        tbObat.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                tbObatKeyReleased(evt);
+            }
+        });
+        Scroll.setViewportView(tbObat);
+
+        internalFrame1.add(Scroll, java.awt.BorderLayout.CENTER);
+
+        jPanel3.setOpaque(false);
+        jPanel3.setPreferredSize(new java.awt.Dimension(44, 45));
+        jPanel3.setLayout(new java.awt.BorderLayout(1, 1));
+
+        panelGlass10.setPreferredSize(new java.awt.Dimension(44, 44));
+        panelGlass10.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
+
+        jLabel23.setText("Tgl Kontrol :");
+        jLabel23.setPreferredSize(new java.awt.Dimension(70, 23));
+        panelGlass10.add(jLabel23);
+
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "29-08-2024" }));
+        DTPCari1.setDisplayFormat("dd-MM-yyyy");
+        DTPCari1.setOpaque(false);
+        DTPCari1.setPreferredSize(new java.awt.Dimension(100, 23));
+        DTPCari1.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                DTPCari1ItemStateChanged(evt);
+            }
+        });
+        DTPCari1.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                DTPCari1KeyPressed(evt);
+            }
+        });
+        panelGlass10.add(DTPCari1);
+
+        jLabel22.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel22.setText("s.d");
+        jLabel22.setPreferredSize(new java.awt.Dimension(25, 23));
+        panelGlass10.add(jLabel22);
+
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "29-08-2024" }));
+        DTPCari2.setDisplayFormat("dd-MM-yyyy");
+        DTPCari2.setOpaque(false);
+        DTPCari2.setPreferredSize(new java.awt.Dimension(100, 23));
+        DTPCari2.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                DTPCari2KeyPressed(evt);
+            }
+        });
+        panelGlass10.add(DTPCari2);
+
+        jLabel6.setText("Key Word :");
+        jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
+        panelGlass10.add(jLabel6);
+
+        TCari.setPreferredSize(new java.awt.Dimension(250, 23));
+        TCari.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                TCariKeyPressed(evt);
+            }
+        });
+        panelGlass10.add(TCari);
+
+        BtnCari.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
+        BtnCari.setMnemonic('2');
+        BtnCari.setPreferredSize(new java.awt.Dimension(28, 23));
+        BtnCari.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnCariActionPerformed(evt);
+            }
+        });
+        BtnCari.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnCariKeyPressed(evt);
+            }
+        });
+        panelGlass10.add(BtnCari);
+
+        BtnAll.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
+        BtnAll.setMnemonic('M');
+        BtnAll.setToolTipText("Alt+M");
+        BtnAll.setPreferredSize(new java.awt.Dimension(28, 23));
+        BtnAll.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnAllActionPerformed(evt);
+            }
+        });
+        BtnAll.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnAllKeyPressed(evt);
+            }
+        });
+        panelGlass10.add(BtnAll);
+
+        jLabel7.setText("Record :");
+        jLabel7.setPreferredSize(new java.awt.Dimension(65, 23));
+        panelGlass10.add(jLabel7);
+
+        LCount.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        LCount.setText("0");
+        LCount.setPreferredSize(new java.awt.Dimension(50, 23));
+        panelGlass10.add(LCount);
+
+        jPanel3.add(panelGlass10, java.awt.BorderLayout.CENTER);
+
+        internalFrame1.add(jPanel3, java.awt.BorderLayout.PAGE_END);
+
+        getContentPane().add(internalFrame1, java.awt.BorderLayout.CENTER);
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void tbObatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbObatMouseClicked
+   
+    }//GEN-LAST:event_tbObatMouseClicked
+
+    private void tbObatKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbObatKeyReleased
+        
+    }//GEN-LAST:event_tbObatKeyReleased
+
+    private void DTPCari1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DTPCari1ItemStateChanged
+
+    }//GEN-LAST:event_DTPCari1ItemStateChanged
+
+    private void DTPCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DTPCari1KeyPressed
+
+    }//GEN-LAST:event_DTPCari1KeyPressed
+
+    private void DTPCari2KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DTPCari2KeyPressed
+
+    }//GEN-LAST:event_DTPCari2KeyPressed
+
+    private void TCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TCariKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_ENTER){
+            BtnCariActionPerformed(null);
+        }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN){
+            BtnCari.requestFocus();
+        }
+    }//GEN-LAST:event_TCariKeyPressed
+
+    private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
+        tampil();
+    }//GEN-LAST:event_BtnCariActionPerformed
+
+    private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
+
+    }//GEN-LAST:event_BtnCariKeyPressed
+
+    private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
+        TCari.setText("");
+        tampil();
+    }//GEN-LAST:event_BtnAllActionPerformed
+
+    private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            BtnAllActionPerformed(null);
+        }
+    }//GEN-LAST:event_BtnAllKeyPressed
+
+    private void MnCopyRMActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCopyRMActionPerformed
+        String text = tbObat.getValueAt(tbObat.getSelectedRow(),3).toString();
+        StringSelection stringSelection = new StringSelection(text);
+        Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
+        clipboard.setContents(stringSelection, null);
+        Notification panel = new Notification(this, Notification.Type.SUCCESS, Notification.Location.TOP_CENTER, "Copied Nomor RM "+tbObat.getValueAt(tbObat.getSelectedRow(),3).toString()+"");
+        panel.showNotification();
+    }//GEN-LAST:event_MnCopyRMActionPerformed
+
+    private void jPopupMenuMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPopupMenuMouseClicked
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jPopupMenuMouseClicked
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ClassNotFoundException ex) {
+            java.util.logging.Logger.getLogger(DlgKontrolpostRanap2.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (InstantiationException ex) {
+            java.util.logging.Logger.getLogger(DlgKontrolpostRanap2.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (IllegalAccessException ex) {
+            java.util.logging.Logger.getLogger(DlgKontrolpostRanap2.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
+            java.util.logging.Logger.getLogger(DlgKontrolpostRanap2.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                new DlgKontrolpostRanap2().setVisible(true);
+            }
+        });
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private widget.Button BtnAll;
+    private widget.Button BtnCari;
+    private widget.Tanggal DTPCari1;
+    private widget.Tanggal DTPCari2;
+    private widget.Label LCount;
+    private javax.swing.JMenuItem MnCopyRM;
+    private widget.ScrollPane Scroll;
+    private widget.TextBox TCari;
+    private widget.InternalFrame internalFrame1;
+    private widget.Label jLabel22;
+    private widget.Label jLabel23;
+    private widget.Label jLabel6;
+    private widget.Label jLabel7;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JPopupMenu jPopupMenu;
+    private widget.panelisi panelGlass10;
+    private widget.Table tbObat;
+    // End of variables declaration//GEN-END:variables
+    public void tampil() {     
+        Valid.tabelKosong(tabMode);
+        try {
+            ps=koneksi.prepareStatement(
+                    "select resume_pasien_ranap_kontrol_customrsms.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,resume_pasien_ranap_kontrol_customrsms.kd_dokter, dokter.nm_dokter, resume_pasien_ranap_kontrol_customrsms.kd_poli, poliklinik.nm_poli,resume_pasien_ranap_kontrol_customrsms.hari_kontrol, " +
+                    "resume_pasien_ranap_kontrol_customrsms.tgl_kontrol,resume_pasien_ranap_kontrol_customrsms.jam_kontrol,resume_pasien_ranap_kontrol_customrsms.no_urut " +
+                    "from resume_pasien_ranap_kontrol_customrsms " +
+                    "inner join reg_periksa on resume_pasien_ranap_kontrol_customrsms.no_rawat=reg_periksa.no_rawat " +
+                    "inner join pasien on reg_periksa.no_rkm_medis = pasien.no_rkm_medis " +
+                    "INNER JOIN dokter on resume_pasien_ranap_kontrol_customrsms.kd_dokter = dokter.kd_dokter " +
+                    "INNER JOIN poliklinik on resume_pasien_ranap_kontrol_customrsms.kd_poli = poliklinik.kd_poli " +
+                    "WHERE resume_pasien_ranap_kontrol_customrsms.tgl_kontrol between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' and ( pasien.nm_pasien like ? or resume_pasien_ranap_kontrol_customrsms.hari_kontrol like ? "+
+                    "or poliklinik.nm_poli like ? or dokter.nm_dokter like ? )"); 
+            try {
+                ps.setString(1,"%"+TCari.getText()+"%");
+                ps.setString(2,"%"+TCari.getText()+"%");
+                ps.setString(3,"%"+TCari.getText()+"%");
+                ps.setString(4,"%"+TCari.getText()+"%");
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabMode.addRow(new Object[]{
+                        rs.getString("hari_kontrol"),
+                        rs.getString("tgl_kontrol"),
+                        rs.getString("no_rawat"),
+                        rs.getString("no_rkm_medis"),
+                        rs.getString("nm_pasien"),
+                        rs.getString("kd_dokter"),
+                        rs.getString("nm_dokter"),
+                        rs.getString("kd_poli"),
+                        rs.getString("nm_poli"),
+                        rs.getString("jam_kontrol")
+                    });                    
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notif : "+e);
+        } 
+        LCount.setText(""+tabMode.getRowCount());
+    }
+    public void setNoRm(String norw,String norm,String nama) {
+        TCari.setText(norw);
+        tampil();
+    }
+    
+    public JTable getTable(){
+        return tbObat;
+    }
+   
+}

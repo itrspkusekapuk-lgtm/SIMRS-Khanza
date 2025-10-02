@@ -1,0 +1,753 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.8.0.final using JasperReports Library version 6.8.0-2ed8dfabb690ff337a5797129f2cd92902b0c87b  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" columnCount="2" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="402" leftMargin="19" rightMargin="19" topMargin="19" bottomMargin="19" uuid="1ba57452-08f6-476a-b23b-dd876e17dcab">
+	<property name="ireport.zoom" value="1.5"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="0"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="1000"/>
+	<property name="com.jaspersoft.studio.unit." value="cm"/>
+	<parameter name="namars" class="java.lang.String"/>
+	<parameter name="alamatrs" class="java.lang.String"/>
+	<parameter name="kotars" class="java.lang.String"/>
+	<parameter name="propinsirs" class="java.lang.String"/>
+	<parameter name="kontakrs" class="java.lang.String"/>
+	<parameter name="emailrs" class="java.lang.String"/>
+	<parameter name="logo" class="java.io.InputStream" isForPrompting="false"/>
+	<parameter name="nomor" class="java.lang.String"/>
+	<parameter name="logo2" class="java.io.InputStream"/>
+	<parameter name="finger" class="java.lang.String"/>
+	<parameter name="finger2" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select reg_periksa.no_rawat,concat(pasien.alamat,',',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab) as alamat_pasien,dokter1.nm_dokter as dr_pengirim, dokter2.nm_dokter as dr_penerima,reg_periksa.no_rkm_medis,pasien.jk,pasien.keluarga,pasien.namakeluarga,pasien.tgl_lahir,pasien.nm_pasien,
+reg_periksa.almt_pj,pasien.umur,reg_periksa.tgl_registrasi,rujukan_internal_customrsms.anamnesa,
+rujukan_internal_customrsms.pemeriksaan,rujukan_internal_customrsms.diagnosa,
+rujukan_internal_customrsms.terapi,jawaban_rujukan_internal_customrsms.tgl_jawab,jawaban_rujukan_internal_customrsms.jam_jawab,
+jawaban_rujukan_internal_customrsms.diagnosa as jdiagnosa,jawaban_rujukan_internal_customrsms.pemeriksaan as jpemeriksaan,jawaban_rujukan_internal_customrsms.terapi as jterapi,
+dokter3.nm_dokter as jdokter_pengirim, dokter4.nm_dokter as jdokter_penerima
+from reg_periksa 
+inner join pasien 
+inner join rujukan_internal_customrsms 
+inner join dokter as dokter1
+inner join dokter as dokter2
+inner join dokter as dokter3
+inner join dokter as dokter4
+inner join kelurahan  
+inner join kecamatan 
+inner join kabupaten
+inner join jawaban_rujukan_internal_customrsms
+on reg_periksa.no_rkm_medis=pasien.no_rkm_medis 
+and reg_periksa.no_rawat=rujukan_internal_customrsms.no_rawat 
+and rujukan_internal_customrsms.dokter_pengirim=dokter1.kd_dokter
+and rujukan_internal_customrsms.dokter_penerima=dokter2.kd_dokter 
+and pasien.kd_kel=kelurahan.kd_kel 
+and pasien.kd_kec=kecamatan.kd_kec 
+and pasien.kd_kab=kabupaten.kd_kab
+and rujukan_internal_customrsms.nomor=jawaban_rujukan_internal_customrsms.nomor
+and jawaban_rujukan_internal_customrsms.dokter_pengirim=dokter3.kd_dokter
+and jawaban_rujukan_internal_customrsms.dokter_penerima=dokter4.kd_dokter  
+where rujukan_internal_customrsms.nomor=$P{nomor}]]>
+	</queryString>
+	<field name="no_rawat" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="alamat_pasien" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="dr_pengirim" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="dr_penerima" class="java.lang.String"/>
+	<field name="no_rkm_medis" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="jk" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="keluarga" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="namakeluarga" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="tgl_lahir" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nm_pasien" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="almt_pj" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="umur" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="tgl_registrasi" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="anamnesa" class="java.lang.String"/>
+	<field name="pemeriksaan" class="java.lang.String"/>
+	<field name="diagnosa" class="java.lang.String"/>
+	<field name="terapi" class="java.lang.String"/>
+	<field name="tgl_jawab" class="java.sql.Date"/>
+	<field name="jam_jawab" class="java.lang.String"/>
+	<field name="jdiagnosa" class="java.lang.String"/>
+	<field name="jpemeriksaan" class="java.lang.String"/>
+	<field name="jterapi" class="java.lang.String"/>
+	<field name="jdokter_pengirim" class="java.lang.String"/>
+	<field name="jdokter_penerima" class="java.lang.String"/>
+	<variable name="jkel" class="java.lang.String">
+		<variableExpression><![CDATA[$F{jk}=="L"? "Laki-Laki":"Perempuan"]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="557" splitType="Stretch">
+			<textField>
+				<reportElement mode="Opaque" x="130" y="183" width="259" height="12" uuid="12784f3b-5a0b-491c-8b80-87af7f94ff1b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{no_rkm_medis}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Opaque" x="28" y="85" width="108" height="15" uuid="5cecca6e-0429-4fe4-b599-7dc7f5aa7f04"/>
+				<textElement>
+					<font fontName="Times New Roman" size="12"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Kepada Yth.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="28" y="130" width="362" height="25" uuid="39567e5d-f2d4-46c7-a4dd-0e97e59984f2"/>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Dengan hormat,
+Bersama ini kami rujuk seorang penderita :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="43" y="170" width="75" height="12" uuid="e85191f4-e86d-43c6-9126-d86308aee0a6">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Nama Pasien]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="118" y="170" width="10" height="12" uuid="42d7add8-ab81-4870-ad4c-264d86cbf27a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" pattern="">
+				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="130" y="170" width="259" height="12" uuid="9288de15-1464-4e96-ae38-a4ba0d3f906c">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nm_pasien}]]></textFieldExpression>
+			</textField>
+			<textField pattern="" isBlankWhenNull="false">
+				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="130" y="196" width="259" height="12" uuid="c9da1e36-1f81-4fcc-b389-bac6150e8371">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{alamat_pasien}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Transparent" x="118" y="196" width="10" height="12" uuid="02d18794-6cd9-46d5-9ede-c3717a003443">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="43" y="196" width="75" height="12" uuid="7564c868-3299-4e41-bd14-8022538536eb">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Alamat]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" mode="Transparent" x="203" y="461" width="178" height="17" uuid="1e589d00-21d2-45c6-9486-cd3cd2fa236d"/>
+				<textElement textAlignment="Center">
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Hormat kami,]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" mode="Transparent" x="205" y="534" width="10" height="17" uuid="87af26d9-706b-46ea-8105-603bd3699ddc"/>
+				<textElement textAlignment="Center">
+					<font fontName="Tahoma" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[(]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" mode="Transparent" x="371" y="534" width="10" height="17" uuid="36b14d89-1bf6-49eb-9501-ed9da6616256"/>
+				<textElement textAlignment="Center">
+					<font fontName="Tahoma" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[)]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" pattern="">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" mode="Transparent" x="214" y="532" width="158" height="17" uuid="7402b03b-abdb-4e2b-a8a7-a0234272622a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dr_pengirim}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd-MM-yyyy">
+				<reportElement mode="Transparent" x="130" y="157" width="259" height="12" uuid="2c5f2f38-69e4-4ac9-b61b-c0a96c935efd">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tgl_registrasi}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Transparent" x="43" y="157" width="75" height="12" uuid="6c8d239d-f421-4675-a049-a9d03fe4db54">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Tanggal Rawat]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="118" y="157" width="10" height="12" uuid="8be8252a-1ccd-4dfa-9499-9906ccc9ecb9">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="43" y="183" width="75" height="12" uuid="a2d771ee-7ff0-4d50-82c7-004dc2c9d3cd">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[No. Rekam Medis]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="118" y="183" width="10" height="12" uuid="dca32e92-3cf5-4a67-88f5-69459ba5f5a7">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="105" y="30" width="286" height="14" forecolor="#006AFF" uuid="4e549122-c7f7-4ccf-b74a-a539d0c55560"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Sekretariat: Jl. Raya Deandles No.21 Sekapuk, Ujungpangkah, Gresik]]></text>
+			</staticText>
+			<image scaleImage="FillFrame" onErrorType="Blank">
+				<reportElement x="24" y="3" width="61" height="56" uuid="211f223e-18be-4cb9-ac09-301faf9f0158">
+					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
+				</reportElement>
+				<imageExpression><![CDATA[$P{logo}]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="105" y="45" width="279" height="14" forecolor="#006AFF" uuid="bce84431-3ae1-40ec-a0d8-702c09bcde21"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Telp. (031) 3940876, Fax : (031) 3942410]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="105" y="2" width="190" height="28" forecolor="#006AFF" uuid="77d05818-5d3f-4c44-81b6-22d63bdac4e8">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[RUMAH SAKIT
+PKU MUHAMMADIYAH SEKAPUK]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="28" y="64" width="226" height="20" uuid="7f24f927-8851-4d40-8938-fc189820af85">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="11" isBold="true" isUnderline="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[SURAT RUJUKAN / KONSULTASI]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="28" y="211" width="361" height="15" uuid="2f3f4d69-a8df-4247-b4dc-f63d944e3130"/>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Dengan riwayat dan terapi yang sudah kami berikan sebagai berikut :]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" pattern="" isBlankWhenNull="false">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" mode="Transparent" x="43" y="243" width="346" height="30" uuid="b8f4af98-c5c3-44dc-bd3e-32c1ccb28d67"/>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{anamnesa}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Transparent" x="43" y="228" width="115" height="15" uuid="865d9bdb-e8e3-4778-8764-080576e23272"/>
+				<textElement>
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Anamnesa :]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" pattern="" isBlankWhenNull="false">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" mode="Transparent" x="43" y="290" width="346" height="30" uuid="d974c7aa-1c27-43ac-8ae0-9c0a9e940104"/>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{pemeriksaan}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" mode="Transparent" x="43" y="275" width="219" height="15" uuid="90223348-c133-44db-a7a7-8d5647122b31"/>
+				<textElement>
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Pemeriksaan (Fisik, Laboratorium , Radiologi, dsb ) :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" mode="Transparent" x="44" y="321" width="219" height="15" uuid="cc8c5476-4a42-4367-b722-57d6f1df885a"/>
+				<textElement>
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Diagnosis :]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" pattern="" isBlankWhenNull="false">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" mode="Transparent" x="44" y="336" width="346" height="30" uuid="fc72769d-f7cb-44b3-824c-7acad1e34c9f"/>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{diagnosa}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="" isBlankWhenNull="false">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" mode="Transparent" x="44" y="383" width="346" height="30" uuid="7ab81ad4-408a-455f-8023-7278a1e412fd"/>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{terapi}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" mode="Transparent" x="44" y="367" width="219" height="15" uuid="33681e83-e594-4de0-b22e-530720b86f9a"/>
+				<textElement>
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Terapi yang telah diberikan :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" mode="Transparent" x="27" y="414" width="362" height="26" uuid="6c68945b-e1e9-4383-8ec7-5bbfa04e5355"/>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Mohon terapi dan penagganan lebih lanjut, mohon jawaban konsultasi.
+Atas kerjasamanya kami ucapkan banyak terimakasih.]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" pattern="">
+				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="28" y="104" width="362" height="17" uuid="cfbf4c17-425d-44b0-bff7-fcd99e4fbebc"/>
+				<textElement textAlignment="Left">
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dr_penerima}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="300" y="3" width="91" height="27" uuid="54307258-11ec-4027-938b-4fe084594d50"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="Times New Roman" size="10" isBold="false" isUnderline="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Rev.0/18 RJ.04d.K]]></text>
+			</staticText>
+			<textField pattern="dd-MM-yyyy">
+				<reportElement positionType="Float" mode="Transparent" x="217" y="441" width="151" height="20" uuid="7fa66354-754b-4724-99f4-4cdf367e9af9">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tgl_registrasi}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Opaque" x="10" y="64" width="381" height="1" backcolor="#000000" uuid="8d781c29-3165-4680-b5c2-a177a94fb7d1"/>
+			</rectangle>
+			<textField>
+				<reportElement mode="Opaque" x="529" y="183" width="259" height="12" uuid="a06cbaef-66fc-49b4-a659-16c9165faaaf">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{no_rkm_medis}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Opaque" x="428" y="85" width="108" height="15" uuid="86d3f99b-dc73-42dc-a1de-d4d48c0d9858"/>
+				<textElement>
+					<font fontName="Times New Roman" size="12"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Kepada Yth.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="428" y="130" width="366" height="25" uuid="8914a6b4-67a8-4186-b265-7b6f2a357250"/>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Dengan hormat,
+Bersama ini kami rujuk kembali seorang penderita :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="443" y="170" width="75" height="12" uuid="ed64e466-3c7a-4547-90a9-08007ad1588c">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Nama Pasien]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="518" y="170" width="10" height="12" uuid="0e22e233-54e3-44ff-8e2d-992373a66aa5">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" pattern="">
+				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="529" y="170" width="259" height="12" uuid="a54151c5-7486-4642-a1c4-298b0bbc38c8">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nm_pasien}]]></textFieldExpression>
+			</textField>
+			<textField pattern="" isBlankWhenNull="false">
+				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="529" y="196" width="259" height="12" uuid="49063683-d1ae-44ea-b129-0a0ef6b258ab">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{alamat_pasien}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Transparent" x="518" y="196" width="10" height="12" uuid="f179346e-0ac2-4456-b209-a11fadd42f34">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="443" y="196" width="75" height="12" uuid="eb93ec9d-a450-44bd-883e-f3a060eff9cc">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Alamat]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" mode="Transparent" x="611" y="461" width="178" height="17" uuid="470e5f37-7fc2-4428-a87b-58a2e147b2b2"/>
+				<textElement textAlignment="Center">
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Hormat kami,]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" mode="Transparent" x="613" y="534" width="10" height="17" uuid="0ecd81a7-fc99-4bca-b09f-4750020b9a0f"/>
+				<textElement textAlignment="Center">
+					<font fontName="Tahoma" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[(]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" mode="Transparent" x="779" y="534" width="10" height="17" uuid="4988a97e-6944-4566-a66b-586ecb0c81b4"/>
+				<textElement textAlignment="Center">
+					<font fontName="Tahoma" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[)]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" pattern="">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" mode="Transparent" x="622" y="532" width="158" height="17" uuid="5524241a-eb7c-4a55-8fed-4536d11310e5"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{jdokter_pengirim}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd-MM-yyyy">
+				<reportElement mode="Transparent" x="529" y="157" width="259" height="12" uuid="903fb233-3d4e-4081-aed1-2c1564800512">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tgl_jawab}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Transparent" x="443" y="157" width="75" height="12" uuid="83f7f184-6964-411d-be12-62291a834ade">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Tanggal Rawat]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="518" y="157" width="10" height="12" uuid="abcc7d0d-b861-4cc9-8b96-57365f195377">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="443" y="183" width="75" height="12" uuid="342a8480-2cab-4446-80d2-2d2d0b8dbc49">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[No. Rekam Medis]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="518" y="183" width="10" height="12" uuid="da484db8-704a-4364-8b56-f1c946bb0289">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="510" y="30" width="293" height="14" forecolor="#006AFF" uuid="13715c2a-4825-446e-a7b5-b3173f98941f"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Sekretariat: Jl. Raya Deandles No.21 Sekapuk, Ujungpangkah, Gresik]]></text>
+			</staticText>
+			<image scaleImage="FillFrame">
+				<reportElement x="427" y="3" width="61" height="56" uuid="7b52e46e-edb7-4b69-b237-bc5c4d81d1b1">
+					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
+				</reportElement>
+				<imageExpression><![CDATA[$P{logo2}]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="510" y="45" width="293" height="14" forecolor="#006AFF" uuid="055b4499-ff9b-4e47-8b30-5a236930c267"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Telp. (031) 3940876, Fax : (031) 3942410]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="510" y="2" width="190" height="28" forecolor="#006AFF" uuid="55018446-f3aa-4f44-9a46-2b0b79fea575">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[RUMAH SAKIT
+PKU MUHAMMADIYAH SEKAPUK]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="428" y="64" width="226" height="20" uuid="cdcd6355-50ba-4af1-86d6-ad528a98cc34">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="11" isBold="true" isUnderline="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[JAWABAN RUJUKAN / KONSULTASI]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="428" y="240" width="366" height="15" uuid="bed6f422-ff35-49f5-9a53-c7c2b8370125"/>
+				<textElement textAlignment="Center">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[RINGKASAN]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" pattern="" isBlankWhenNull="false">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" mode="Transparent" x="443" y="290" width="353" height="30" uuid="c8fe8c61-5322-43c5-a21c-999b652d0ffd"/>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{jdiagnosa}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" mode="Transparent" x="443" y="275" width="219" height="15" uuid="127f8086-17fb-4aac-9763-217f4410f794"/>
+				<textElement>
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Diagnosis :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" mode="Transparent" x="444" y="321" width="321" height="15" uuid="e337cd96-d5c3-48e3-8097-62e0ccafc937"/>
+				<textElement>
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Pemeriksaan (Fisik, Laboratorium , Radiologi, dsb ) :]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" pattern="" isBlankWhenNull="false">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" mode="Transparent" x="444" y="336" width="353" height="30" uuid="fe3659b2-2ead-44cb-8e15-87fe005e3385"/>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{jpemeriksaan}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="" isBlankWhenNull="false">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" mode="Transparent" x="444" y="383" width="353" height="30" uuid="446f32db-f101-4fde-bbb6-b06e159d1837"/>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{jterapi}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" mode="Transparent" x="444" y="367" width="219" height="15" uuid="bc418edc-e65e-4cf9-82fc-bd8978e5e96d"/>
+				<textElement>
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Terapi yang telah diberikan :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" mode="Transparent" x="427" y="414" width="372" height="26" uuid="d9795fcd-412c-4a74-be4e-2dcebfa504e7"/>
+				<textElement>
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Atas kerjasamanya kami ucapkan banyak terimakasih.]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" pattern="">
+				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="428" y="104" width="366" height="17" uuid="dc9c8e24-45f2-4338-ac94-3d4df2a1652c"/>
+				<textElement textAlignment="Left">
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{jdokter_penerima}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="711" y="3" width="92" height="27" uuid="04d024c2-e42f-45db-b92e-f318bb90912a"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="Times New Roman" size="10" isBold="false" isUnderline="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Rev.0/18 RJ.04d.K]]></text>
+			</staticText>
+			<textField pattern="dd-MM-yyyy">
+				<reportElement positionType="Float" mode="Transparent" x="625" y="441" width="151" height="20" uuid="5de7dfc3-91c0-4707-9bac-7fee79efb8e9">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tgl_jawab}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Opaque" x="410" y="64" width="394" height="1" backcolor="#000000" uuid="4b3ffa24-bb07-44cf-a970-a47ed09fea2f"/>
+			</rectangle>
+			<componentElement>
+				<reportElement positionType="Float" x="235" y="482" width="107" height="51" isRemoveLineWhenBlank="true" uuid="c7e90e6c-c799-4b62-adbf-aa2a22a905a7">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" margin="1" errorCorrectionLevel="H">
+					<jr:codeExpression><![CDATA[$P{finger}]]></jr:codeExpression>
+				</jr:QRCode>
+			</componentElement>
+			<componentElement>
+				<reportElement positionType="Float" x="654" y="482" width="106" height="50" isRemoveLineWhenBlank="true" uuid="0029c38c-6746-424b-81fd-3ae131df93e8">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" margin="1" errorCorrectionLevel="H">
+					<jr:codeExpression><![CDATA[$P{finger2}]]></jr:codeExpression>
+				</jr:QRCode>
+			</componentElement>
+		</band>
+	</detail>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>
